@@ -1,6 +1,6 @@
 # Stella Compass
 
-A fan-made **Stella Sora** toolkit: a database, team builder, collection tracker and team recommender, hosted free on **GitHub Pages**. Game data refreshes automatically every day.
+A fan-made **Stella Sora** toolkit: a database, team builder, collection tracker and team recommender. It's hosted free on **GitHub Pages**, and game data refreshes automatically every day.
 
 > Not affiliated with Yostar. Stella Sora and all its assets © Yostar, Inc.
 
@@ -34,24 +34,22 @@ The logic lives in `src/lib/recommend.ts` if you want to tune the weights.
 
 ## Put it on GitHub Pages
 
-1. **Create a repo** on GitHub (for example `stella-compass`). It can be public or private, but free GitHub Pages needs a public repo.
-2. **Upload the code.** The easiest way is from a terminal in this folder:
+1. **Create a repo** on GitHub. The name doesn't matter, but it decides the URL: `your-username.github.io/<repo-name>/`. Free GitHub Pages needs a public repo.
+2. **Upload the code** from a terminal in this folder:
    ```bash
    git init
    git add .
    git commit -m "Initial commit"
    git branch -M main
-   git remote add origin https://github.com/YOUR-USERNAME/stella-compass.git
+   git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPO.git
    git push -u origin main
    ```
-   (Or use GitHub Desktop, or drag the files into the repo's **Add file → Upload files** page. Upload the contents of the folder, including the hidden `.github` folder.)
-3. **Turn on Pages:** in the repo go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
+3. **Turn on Pages:** **Settings → Pages → Build and deployment → Source** → **GitHub Actions**.
 4. **Allow the bot to commit data:** **Settings → Actions → General → Workflow permissions** → **Read and write permissions** → Save.
-5. Open the **Actions** tab. The "Sync data & deploy" workflow runs on every push (start it by hand with **Run workflow** if needed). After about 2 minutes the site is live at
-   `https://YOUR-USERNAME.github.io/stella-compass/`
-6. Edit `src/config.ts` to set your site name and repo URL (used by the Feedback and Source links).
+5. Open the **Actions** tab. The "Sync data & deploy" workflow runs on every push (or click **Run workflow**). About 2 minutes later the site is live.
+6. Optional: in `src/config.ts`, set `sourceUrl` to your repo and `feedbackUrl` to `<repo>/issues/new`, then push. That adds Source and Feedback links to the footer.
 
-From then on the workflow runs **every day at 21:15 UTC**, just after the global daily reset. It pulls fresh data, commits it to `public/data/`, and redeploys. If an upstream source is down, the site keeps building with the last good data.
+After that, the workflow runs **every day at 21:15 UTC**, just after the global daily reset. It pulls fresh data, commits it to `public/data/`, and redeploys. If an upstream source is down, the site keeps building with the last good data.
 
 ## Run it locally
 
@@ -62,7 +60,20 @@ npm install
 npm run dev        # http://localhost:5173
 npm run sync       # refresh public/data from the upstream repos
 npm run build      # production build in dist/
+npm run preview    # serve the production build locally
 ```
+
+### Keeping data fresh
+
+Game data lives in `public/data/` and is included, so the site builds without network access. The GitHub workflow refreshes it daily. To refresh it by hand, run `npm run sync`. The script pulls the latest trekkers, discs, banners, events, rankings and community builds. If one source is unreachable, it keeps the previous file for that dataset.
+
+### Deploying
+
+The build uses relative paths and hash routing (`#/trekkers`), so `dist/` works from any URL or subfolder with no server configuration.
+
+### Customizing
+
+Edit `src/config.ts` to set the site name, tagline, version, and optional source and feedback links. The footer and About page hide those links while they're empty.
 
 ## Project layout
 
@@ -70,7 +81,7 @@ npm run build      # production build in dist/
 .github/workflows/deploy.yml   daily sync + GitHub Pages deploy
 scripts/sync-data.mjs          pulls and slims upstream data → public/data/*.json
 public/data/                   the synced data (committed, so builds work offline)
-src/config.ts                  site name, repo URL, version
+src/config.ts                  site name, links, version
 src/lib/recommend.ts           team recommender
 src/lib/collection.ts          collection store (localStorage + export/import)
 src/pages/                     one file per page
@@ -89,4 +100,4 @@ Your collection and saved presets live only in the visitor's browser (`localStor
 
 ## License
 
-**AGPL-3.0-or-later**, because the site includes StellaDB's AGPL-licensed community builds. If you run a modified version publicly, you must make your source available. Hosting it on a public GitHub repo does that.
+**AGPL-3.0-or-later**, because the site includes StellaDB's AGPL-licensed community builds. If you run a modified version publicly, you must make your source available, and a public GitHub repo does that. Set `sourceUrl` in `src/config.ts` so visitors can find it.

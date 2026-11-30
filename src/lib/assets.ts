@@ -8,6 +8,8 @@ const AB_EN = `${BASE}/export/assets/assetbundles_en`;
 
 export const img = {
   head: (id: number | string, size: 'XL' | 'XXL' = 'XL') => `${AB}/icon/head/head_${id}01_${size}.webp`,
+  /** Tall gacha-card portrait (204×712). */
+  gachaArt: (id: number | string) => `${AB}/icon/head/head_${id}01_GC.webp`,
   disc: (id: number | string) => `${AB}/icon/outfit/outfit_${String(id).replace(/^.{2}/, '')}.webp`,
   skill: (icon?: string) => (icon ? `${AB}/icon/skill/${icon}.webp` : ''),
   discSkill: (icon?: string) => (icon ? `${AB}/icon/discskill/${icon}.webp` : ''),

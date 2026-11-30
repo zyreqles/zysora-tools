@@ -8,6 +8,7 @@ import { useCollection } from '../lib/collection';
 import { ElementBadge, Img, Loading, Stars, Tabs, useNow } from '../components/ui';
 import { I } from '../components/icons';
 import { NAV } from '../components/Layout';
+import { BannerShowcase } from '../components/BannerShowcase';
 import { SITE } from '../config';
 import type { Banner, GameEvent } from '../lib/types';
 
@@ -41,39 +42,29 @@ export default function Home() {
   const ownedD = Object.keys(col.discs).length;
   const evList = derived.events.filter((e) => e.status === evTab);
   if (evTab !== 'next') evList.sort((a, b) => (a.end < b.end ? (evTab === 'now' ? -1 : 1) : evTab === 'now' ? 1 : -1));
-  const liveBanners = derived.banners.filter((b) => b.status === 'now');
-  const nextBanners = derived.banners.filter((b) => b.status === 'next').reverse();
 
   return (
     <>
-      <section className="hero">
-        <svg className="glow" viewBox="0 0 200 200" aria-hidden>
-          <defs>
-            <radialGradient id="hg" cx="50%" cy="50%" r="50%">
-              <stop offset="0" stopColor="#ffe3a3" stopOpacity=".55" />
-              <stop offset="1" stopColor="#b48cff" stopOpacity="0" />
-            </radialGradient>
-          </defs>
-          <circle cx="100" cy="100" r="100" fill="url(#hg)" />
-          <path d="M100 30 L110 90 L170 100 L110 110 L100 170 L90 110 L30 100 L90 90 Z" fill="#ffe3a3" opacity=".75" />
-        </svg>
-        <div className="eyebrow">{SITE.tagline}</div>
-        <h1>Plan smarter treks through Nova.</h1>
-        <p>
-          A fan-made database and toolkit with {data.manifest.trekkers} trekkers and {data.manifest.discs} discs. Track what you own,
-          and the team builder recommends supports and discs for any main trekker.
-        </p>
-        <div className="row mt">
+      <BannerShowcase banners={data.banners} trekkers={data.trekkers} discs={data.discs} />
+
+      <section className="panel row" style={{ gap: 16, justifyContent: 'space-between', marginBottom: 14 }}>
+        <div style={{ minWidth: 240, flex: 1 }}>
+          <strong style={{ fontFamily: 'var(--display)', fontSize: '1.1rem' }}>Welcome to {SITE.name}</strong>
+          <div className="small muted">
+            {data.manifest.trekkers} trekkers · {data.manifest.discs} discs · data synced {fmtDate(data.manifest.updated, true)}
+          </div>
+        </div>
+        <div className="row">
           <Link className="btn primary" to="/builder">
             <I.wand width={16} /> Build a team
           </Link>
           <Link className="btn" to="/collection">
             <I.check width={16} /> My collection · {ownedT} trekkers, {ownedD} discs
           </Link>
+          <Link className="btn ghost" to="/banners">
+            All banners →
+          </Link>
         </div>
-        <p className="tiny faint mt" style={{ marginBottom: 0 }}>
-          Data synced {fmtDate(data.manifest.updated, true)}
-        </p>
       </section>
 
       <div className="grid three" style={{ marginBottom: 14 }}>
@@ -131,34 +122,19 @@ export default function Home() {
 
         <section className="panel">
           <h2>
-            <I.sparkle width={18} /> Banners
-            <Link to="/banners" className="tiny faint" style={{ marginLeft: 'auto', fontWeight: 500 }}>
-              All banners →
-            </Link>
-          </h2>
-          <div className="stack">
-            {[...liveBanners, ...nextBanners].slice(0, 4).map((b) => (
-              <BannerRow key={b.id} b={b} now={now} upcoming={b.status === 'next'} />
-            ))}
-            {!liveBanners.length && !nextBanners.length && <div className="empty small">No active banners in the data.</div>}
-          </div>
-        </section>
-
-        <section className="panel">
-          <h2>
             <I.cake width={18} /> Birthdays
             <Link to="/birthdays" className="tiny faint" style={{ marginLeft: 'auto', fontWeight: 500 }}>
               All →
             </Link>
           </h2>
-          <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill,minmax(150px,1fr))' }}>
+          <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill,minmax(170px,1fr))' }}>
             {derived.birthdays.map(({ tr, days }) => (
-              <Link key={tr.id} to={`/trekkers/${tr.id}`} className="row" style={{ gap: 10 }}>
+              <Link key={tr.id} to={`/trekkers/${tr.id}`} className="row" style={{ gap: 10, flexWrap: 'nowrap', minWidth: 0 }}>
                 <span className="portrait" style={{ width: 44, height: 44, borderRadius: '50%' }}>
                   <Img src={img.head(tr.id)} alt={tr.name} />
                 </span>
-                <div>
-                  <div style={{ fontWeight: 600 }}>{tr.name}</div>
+                <div style={{ minWidth: 0 }}>
+                  <div style={{ fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{tr.name}</div>
                   <div className="tiny faint">
                     {tr.birthday} · {days === 0 ? '🎂 today' : `${days}d`}
                   </div>
@@ -168,7 +144,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="panel">
+        <section className="panel" style={{ gridColumn: '1 / -1' }}>
           <h2>
             <I.box width={18} /> Tools & calculators
           </h2>

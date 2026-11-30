@@ -8,6 +8,8 @@ const LOG: { version: string; date: string; items: string[] }[] = [
     version: '1.0.0',
     date: '2026-11-30',
     items: [
+      'Dashboard: featured banner showcase. Each trekker banner sits next to its disc banner, coloured by the trekker\'s element, with live countdowns.',
+      'Community builds now show the 3-trekker core team, with the guide\'s substitutes listed separately as alternates.',
       'First release: dashboard, trekker & disc database, emblems, enemies, Monolith, birthdays.',
       'Banners, events roadmap, raids, Boss Blitz, world boss and leaderboard rankings.',
       'Team Builder with share links, PNG export and saved presets.',

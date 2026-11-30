@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { indexBy, useData } from '../lib/data';
 import { ELEMENTS, img } from '../lib/assets';
 import { useCollection } from '../lib/collection';
+import { coreTeam, alternates } from '../lib/types';
 import { ChipGroup, ElementBadge, Img, Loading, PageHead } from '../components/ui';
 
 export default function Builds() {
@@ -17,7 +18,7 @@ export default function Builds() {
     (b) =>
       (!el || b.element === el) &&
       (!q || b.title.toLowerCase().includes(q.toLowerCase()) || b.members.some((m) => tById.get(m)?.name.toLowerCase().includes(q.toLowerCase()))) &&
-      (!playable || b.members.slice(0, 3).every((m) => col.trekkers[m])),
+      (!playable || coreTeam(b).every((m) => col.trekkers[m])),
   );
   return (
     <>
@@ -29,13 +30,16 @@ export default function Builds() {
         <span className="sep" />
         <ChipGroup options={ELEMENTS} value={el as any} onChange={setEl} render={(e) => <><ElementBadge element={e} size={16} />{e}</>} />
         <span className="sep" />
-        <button className={`chip ${playable ? 'on' : ''}`} onClick={() => setPlayable((p) => !p)} title="Only builds whose first three trekkers you own">
+        <button className={`chip ${playable ? 'on' : ''}`} onClick={() => setPlayable((p) => !p)} title="Only builds where you own all 3 core trekkers">
           I own the core team
         </button>
       </div>
       <div className="grid three">
         {list.map((b) => {
-          const owned = b.members.filter((m) => col.trekkers[m]).length;
+          const core = coreTeam(b);
+          const alts = alternates(b);
+          const owned = core.filter((m) => col.trekkers[m]).length;
+          const dim = (m: number) => (col.trekkers[m] || !Object.keys(col.trekkers).length ? 1 : 0.45);
           return (
             <Link key={b.id} to={`/builds/${b.id}`} className="tool-card" style={{ flexDirection: 'column', gap: 10 }}>
               <div className="row" style={{ justifyContent: 'space-between', width: '100%' }}>
@@ -45,15 +49,26 @@ export default function Builds() {
                 {b.wip && <span className="tag warn">WIP</span>}
               </div>
               <div className="row" style={{ gap: 6 }}>
-                {b.members.map((m, i) => (
-                  <span key={m} className="portrait" style={{ width: 46, height: 46, borderRadius: 10, opacity: col.trekkers[m] || !Object.keys(col.trekkers).length ? 1 : 0.45, outline: i === 0 ? '2px solid var(--accent)' : undefined }} title={tById.get(m)?.name}>
+                {core.map((m, i) => (
+                  <span key={m} className="portrait" style={{ width: 46, height: 46, borderRadius: 10, opacity: dim(m), outline: i === 0 ? '2px solid var(--accent)' : undefined }} title={`${tById.get(m)?.name}${i === 0 ? ' (main)' : ''}`}>
                     <Img src={img.head(m)} alt={tById.get(m)?.name || ''} />
                   </span>
                 ))}
               </div>
+              {alts.length > 0 && (
+                <div className="row" style={{ gap: 4 }}>
+                  <span className="tiny faint">Alternates:</span>
+                  {alts.map((m) => (
+                    <span key={m} className="portrait" style={{ width: 26, height: 26, borderRadius: 7, opacity: dim(m) * 0.85 }} title={`${tById.get(m)?.name} (alternate)`}>
+                      <Img src={img.head(m)} alt={tById.get(m)?.name || ''} />
+                    </span>
+                  ))}
+                </div>
+              )}
               {Object.keys(col.trekkers).length > 0 && (
                 <span className="tiny faint">
-                  You own {owned}/{b.members.length} trekkers
+                  You own {owned}/3 of the core team
+                  {alts.length > 0 && `, ${alts.filter((m) => col.trekkers[m]).length}/${alts.length} alternates`}
                 </span>
               )}
             </Link>

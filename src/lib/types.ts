@@ -127,6 +127,7 @@ export interface CommunityBuild {
   element: string;
   title: string;
   wip: boolean;
+  /** Every trekker the guide covers, in order. First = main, next two = supports, the rest = alternates. */
   members: number[];
   discs: number[];
   body: string;
@@ -202,3 +203,8 @@ export interface Progression {
 }
 
 export type Items = Record<string, { name: string; rarity?: string; type?: string }>;
+
+/** A Stella Sora team is 3 trekkers: the first three guide sections. */
+export const coreTeam = (b: CommunityBuild) => b.members.slice(0, 3);
+/** Substitutes the guide suggests if you're missing a core member. */
+export const alternates = (b: CommunityBuild) => b.members.slice(3);

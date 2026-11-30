@@ -50,8 +50,9 @@ export default function About() {
           <p className="muted small">Your collection and saved presets stay in your browser's local storage. Nothing is sent to a server.</p>
           <h2 className="mt">Source & license</h2>
           <p className="muted small">
-            Released under AGPL-3.0. <a className="link" href={SITE.repo} target="_blank" rel="noreferrer">View the source</a> or{' '}
-            <a className="link" href={`${SITE.repo}/issues/new`} target="_blank" rel="noreferrer">send feedback</a>.
+            Released under AGPL-3.0.
+            {SITE.sourceUrl && <> <a className="link" href={SITE.sourceUrl} target="_blank" rel="noreferrer">View the source</a>.</>}
+            {SITE.feedbackUrl && <> <a className="link" href={SITE.feedbackUrl} target="_blank" rel="noreferrer">Send feedback</a>.</>}
           </p>
         </section>
       </div>

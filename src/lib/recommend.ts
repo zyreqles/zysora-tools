@@ -13,7 +13,7 @@
  *                                  those main discs' harmony skills need.
  * With "owned only", unowned picks are swapped for the closest owned option.
  */
-import type { CommunityBuild, Disc, MetaUsage, Trekker } from './types';
+import { coreTeam, type CommunityBuild, type Disc, type MetaUsage, type Trekker } from './types';
 
 export type DmgCat = 'Auto Attack' | 'Skill' | 'Ultimate' | 'Mark' | 'Minion';
 const CATS: DmgCat[] = ['Auto Attack', 'Skill', 'Ultimate', 'Mark', 'Minion'];
@@ -112,7 +112,7 @@ export function rankSupports(main: Trekker, ctx: Context): Ranked<Trekker>[] {
   const prof = profileOf(main);
   const usage = ctx.meta.usage[main.id];
   const mainBuilds = ctx.builds.filter((b) => b.members[0] === main.id);
-  const anyBuilds = ctx.builds.filter((b) => b.members.includes(main.id));
+  const anyBuilds = ctx.builds.filter((b) => coreTeam(b).includes(main.id));
 
   return ctx.trekkers
     .filter((t) => t.id !== main.id)
@@ -135,11 +135,15 @@ export function rankSupports(main: Trekker, ctx: Context): Ranked<Trekker>[] {
       if (fit.hits.length && fitScore > 0.6) reasons.push({ kind: 'synergy', text: `Buffs ${fit.hits.slice(0, 3).join(', ')}` });
 
       // 2. community builds
-      const inMain = mainBuilds.filter((b) => b.members.includes(t.id)).length;
-      const inAny = anyBuilds.filter((b) => b.members.includes(t.id)).length;
+      const inMain = mainBuilds.filter((b) => coreTeam(b).includes(t.id)).length;
+      const asAlt = mainBuilds.filter((b) => !coreTeam(b).includes(t.id) && b.members.includes(t.id)).length;
+      const inAny = anyBuilds.filter((b) => coreTeam(b).includes(t.id)).length;
       if (inMain) {
         score += Math.min(4, 2 * inMain);
         reasons.push({ kind: 'community', text: `In ${inMain} community build${inMain > 1 ? 's' : ''} for ${main.name}` });
+      } else if (asAlt) {
+        score += Math.min(1.5, 0.75 * asAlt);
+        reasons.push({ kind: 'community', text: `Listed as an alternate in ${main.name} builds` });
       } else if (inAny) {
         score += Math.min(1.5, 0.75 * inAny);
         reasons.push({ kind: 'community', text: `Appears with ${main.name} in community builds` });

@@ -4,6 +4,7 @@ import { Markdown } from '../components/Markdown';
 import { ElementBadge, Loading, TrekkerCard } from '../components/ui';
 import { I } from '../components/icons';
 import { useCollection } from '../lib/collection';
+import { alternates, coreTeam } from '../lib/types';
 
 export default function BuildDetail() {
   const { id } = useParams();
@@ -12,7 +13,9 @@ export default function BuildDetail() {
   if (!data) return <Loading error={error} />;
   const b = data.builds.find((x) => x.id === id);
   if (!b) return <div className="empty">Build not found.</div>;
-  const members = b.members.map((m) => data.trekkers.find((t) => t.id === m)!).filter(Boolean);
+  const toT = (ids: number[]) => ids.map((m) => data.trekkers.find((t) => t.id === m)!).filter(Boolean);
+  const core = toT(coreTeam(b));
+  const alts = toT(alternates(b));
   const builderLink = `/builder?main=${b.members[0]}&s=${b.members.slice(1, 3).join(',')}&d=${b.discs.slice(0, 3).join(',')}`;
   return (
     <>
@@ -36,12 +39,23 @@ export default function BuildDetail() {
         </article>
         <aside className="stack" style={{ position: 'sticky', top: 80 }}>
           <div className="panel tight">
-            <div className="eyebrow">Trekkers</div>
+            <div className="eyebrow">Team</div>
             <div className="grid" style={{ gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-              {members.map((t) => (
+              {core.map((t) => (
                 <TrekkerCard key={t.id} t={t} owned={Object.keys(col.trekkers).length ? !!col.trekkers[t.id] : undefined} />
               ))}
             </div>
+            {alts.length > 0 && (
+              <>
+                <div className="eyebrow mt">Alternates</div>
+                <p className="tiny faint" style={{ marginTop: -4 }}>Substitutes from the guide if you're missing a support.</p>
+                <div className="grid" style={{ gridTemplateColumns: '1fr 1fr 1fr', gap: 6 }}>
+                  {alts.map((t) => (
+                    <TrekkerCard key={t.id} t={t} owned={Object.keys(col.trekkers).length ? !!col.trekkers[t.id] : undefined} />
+                  ))}
+                </div>
+              </>
+            )}
           </div>
         </aside>
       </div>

@@ -145,7 +145,10 @@ export default function TrekkerDetail() {
                 {builds.map((b) => (
                   <Link key={b.id} to={`/builds/${b.id}`} className="row" style={{ justifyContent: 'space-between' }}>
                     <span>{b.title}</span>
-                    <span className="tiny faint">{b.element}{b.wip ? ' · WIP' : ''} →</span>
+                    <span className="tiny faint">
+                      {b.members[0] === t.id ? 'Main' : b.members.slice(1, 3).includes(t.id) ? 'Support' : 'Alternate'} · {b.element}
+                      {b.wip ? ' · WIP' : ''} →
+                    </span>
                   </Link>
                 ))}
               </div>

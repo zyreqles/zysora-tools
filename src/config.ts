@@ -2,7 +2,9 @@
 export const SITE = {
   name: 'Stella Compass',
   tagline: 'Stella Sora toolkit',
-  /** Your GitHub repo, used for the Feedback and source links. */
-  repo: 'https://github.com/zyreqles/zysora-tools.git',
+  /** Optional link to your source code. Leave empty to hide the Source/Feedback links. */
+  sourceUrl: '',
+  /** Optional link where visitors can send feedback. Leave empty to hide it. */
+  feedbackUrl: '',
   version: '1.0.0',
 };

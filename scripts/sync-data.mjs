@@ -39,6 +39,7 @@ async function fetchText(url, attempts = 5) {
   for (let i = 0; i < attempts; i++) {
     try {
       const headers = { 'User-Agent': 'stella-compass-sync' };
+      // Optional: set GITHUB_TOKEN to raise the API rate limit for the builds listing.
       if (useToken && url.startsWith('https://api.github.com') && process.env.GITHUB_TOKEN) {
         headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
       }

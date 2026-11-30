@@ -161,12 +161,18 @@ export function Layout({ children }: { children: ReactNode }) {
             {SITE.name} v{SITE.version} · Fan-made, not affiliated with Yostar. Stella Sora and its assets © Yostar, Inc.
           </span>
           <Link to="/about">Credits</Link>
-          <a href={`${SITE.repo}/issues/new`} target="_blank" rel="noreferrer">
-            Feedback
-          </a>
-          <a href={SITE.repo} target="_blank" rel="noreferrer">
-            Source (AGPL-3.0)
-          </a>
+          {SITE.feedbackUrl && (
+            <a href={SITE.feedbackUrl} target="_blank" rel="noreferrer">
+              Feedback
+            </a>
+          )}
+          {SITE.sourceUrl ? (
+            <a href={SITE.sourceUrl} target="_blank" rel="noreferrer">
+              Source (AGPL-3.0)
+            </a>
+          ) : (
+            <span>AGPL-3.0</span>
+          )}
         </footer>
       </div>
       {searchOpen && <SearchModal onClose={() => setSearchOpen(false)} />}
