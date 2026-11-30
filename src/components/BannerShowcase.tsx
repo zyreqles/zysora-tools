@@ -115,8 +115,10 @@ export function BannerShowcase({ banners, trekkers, discs }: { banners: Banner[]
   const five = b.rateUp5Star[0];
   const pad = (n: number) => String(n).padStart(2, '0');
   const linkFor = (id: number) => (isTrek ? `/trekkers/${id}` : `/discs/${id}`);
-  const iconFor = (id: number) => (isTrek ? img.head(id) : img.disc(id));
-  const art = isTrek ? img.gachaArt(five.id) : img.disc(five.id);
+  const iconFor = (id: number) => (isTrek ? img.face(id) : img.disc(id));
+  // Trekkers: awakened full art, falling back to the base portrait. Discs: the disc cover.
+  const art = isTrek ? img.art(five.id, '02') : img.disc(five.id);
+  const artFallback = isTrek ? img.art(five.id, '01') : undefined;
 
   return (
     <section
@@ -150,7 +152,7 @@ export function BannerShowcase({ banners, trekkers, discs }: { banners: Banner[]
                 <div className="sc-label">★5 RATE-UP</div>
                 <Link to={linkFor(five.id)} className="sc-five">
                   <span className="sc-coin big">
-                    <Img src={iconFor(five.id)} alt="" />
+                    <Img src={iconFor(five.id)} alt="" crop={isTrek ? 'face' : undefined} />
                   </span>
                   <span>{five.name}</span>
                 </Link>
@@ -162,7 +164,7 @@ export function BannerShowcase({ banners, trekkers, discs }: { banners: Banner[]
                 <div className="row" style={{ gap: 6 }}>
                   {b.rateUp4Star.map((r) => (
                     <Link key={r.id} to={linkFor(r.id)} className="sc-coin" title={r.name}>
-                      <Img src={iconFor(r.id)} alt={r.name} />
+                      <Img src={iconFor(r.id)} alt={r.name} crop={isTrek ? 'face' : undefined} />
                     </Link>
                   ))}
                 </div>
@@ -183,8 +185,8 @@ export function BannerShowcase({ banners, trekkers, discs }: { banners: Banner[]
               <small>MIN</small>
             </div>
           </div>
-          <Link to={linkFor(five.id)} className={`sc-art ${isTrek ? 'tall' : ''}`} aria-label={`Open ${five.name}`}>
-            <Img src={art} alt={five.name} />
+          <Link to={linkFor(five.id)} className={`sc-art ${isTrek ? 'full' : 'cover'}`} aria-label={`Open ${five.name}`}>
+            <Img src={art} fallback={artFallback} alt={five.name} eager crop={isTrek ? 'art' : undefined} />
           </Link>
         </div>
       </div>

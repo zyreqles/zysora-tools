@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { indexBy, useData } from '../lib/data';
-import { enemyImg, img } from '../lib/assets';
+import { enemyCrop, enemyImg, img } from '../lib/assets';
 import { fmtDate, fmtNum } from '../lib/format';
-import { Img, Loading, PageHead, Tabs } from '../components/ui';
+import { Img, Loading, PageHead, Tabs, Thumb } from '../components/ui';
 
 const REGIONS: Record<string, string> = { all: 'All regions', en: 'Global (EN)', jp: 'Japan', kr: 'Korea', tw: 'Taiwan', cn: 'China' };
 
@@ -28,7 +28,7 @@ export default function Rankings() {
     const t = tById.get(id);
     return (
       <Link to={`/trekkers/${id}`} title={t?.name} className="portrait" style={{ width: size, height: size, borderRadius: 8 }}>
-        <Img src={img.head(id)} alt={t?.name || String(id)} />
+        <Img src={img.face(id)} alt={t?.name || String(id)} crop="face" />
       </Link>
     );
   };
@@ -42,7 +42,7 @@ export default function Rankings() {
       <div className="row" style={{ gap: 10, marginBottom: 12 }}>
         {Object.entries(season.floors).map(([id, fl]) => (
           <div key={id} className="panel tight row" style={{ gap: 10 }}>
-            <Img src={enemyImg(fl.icon)} alt="" style={{ width: 44, height: 44, borderRadius: 8, objectFit: 'cover', objectPosition: 'top' }} />
+            <Thumb src={enemyImg(fl.icon)} crop={enemyCrop(fl.icon)} size={44} radius={8} position="50% 20%" className="tile" />
             <strong className="small">{fl.name}</strong>
           </div>
         ))}

@@ -8,8 +8,15 @@ const AB_EN = `${BASE}/export/assets/assetbundles_en`;
 
 export const img = {
   head: (id: number | string, size: 'XL' | 'XXL' = 'XL') => `${AB}/icon/head/head_${id}01_${size}.webp`,
+  /** Portrait used for small/round avatars. Render with <Img crop="face"> to centre the face. */
+  face: (id: number | string) => `${AB}/icon/head/head_${id}01_XL.webp`,
   /** Tall gacha-card portrait (204×712). */
   gachaArt: (id: number | string) => `${AB}/icon/head/head_${id}01_GC.webp`,
+  /**
+   * Tall full art with background (218×420).
+   * Variant '01' = base portrait, '02' = awakened art, '03'/'04' = outfits.
+   */
+  art: (id: number | string, variant = '01') => `${AB}/icon/head/head_${id}${variant}_SK.webp`,
   disc: (id: number | string) => `${AB}/icon/outfit/outfit_${String(id).replace(/^.{2}/, '')}.webp`,
   skill: (icon?: string) => (icon ? `${AB}/icon/skill/${icon}.webp` : ''),
   discSkill: (icon?: string) => (icon ? `${AB}/icon/discskill/${icon}.webp` : ''),
@@ -23,6 +30,13 @@ export const img = {
   buff: (icon: string) => `${AB}/icon/buff/${icon}.webp`,
   bg: (icon: string) => `${AB}/image/uibg/${icon}.webp`,
 };
+
+/** Which crop preset fits an enemy/boss icon (monster heads have a fixed transparent margin). */
+export function enemyCrop(icon: string): 'monster' | 'cover' | undefined {
+  if (icon.startsWith('monsterhead')) return 'monster';
+  if (icon.startsWith('rogue_cover')) return 'cover';
+  return undefined; // boss art is a character cut-out: shown on its tile, not croppable
+}
 
 /** Best-effort icon for an enemy/boss icon key. */
 export function enemyImg(icon: string): string {

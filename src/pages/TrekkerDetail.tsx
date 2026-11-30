@@ -6,6 +6,7 @@ import { fmtNum, paramLevels, RichText } from '../lib/format';
 import { collection, useCollection } from '../lib/collection';
 import { DiscCard, ElementBadge, Img, Loading, Stars, Tabs } from '../components/ui';
 import { I } from '../components/icons';
+import { ArtGallery } from '../components/ArtGallery';
 import type { Potential, Skill, Trekker } from '../lib/types';
 
 type Tab = 'skills' | 'potentials' | 'talents' | 'stats' | 'profile' | 'costs';
@@ -27,9 +28,7 @@ export default function TrekkerDetail() {
   return (
     <>
       <div className="row" style={{ gap: 24, alignItems: 'flex-start', marginBottom: 22 }}>
-        <span className="portrait" style={{ width: 160, height: 160, borderRadius: 20, boxShadow: `0 0 0 2px var(--${t.element.toLowerCase()})` }}>
-          <Img src={img.head(t.id, 'XL')} alt={t.name} eager />
-        </span>
+        <ArtGallery id={t.id} name={t.name} element={t.element} />
         <div style={{ flex: 1, minWidth: 260 }}>
           <div className="eyebrow">
             <Link to="/trekkers">Trekkers</Link> / {t.force}

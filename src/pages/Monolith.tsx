@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useData } from '../lib/data';
-import { enemyImg } from '../lib/assets';
+import { enemyCrop, enemyImg } from '../lib/assets';
 import { fmtNum } from '../lib/format';
-import { Img, Loading, PageHead, Tabs } from '../components/ui';
+import { Loading, PageHead, Tabs, Thumb } from '../components/ui';
 import { WeakResist } from './Combat';
 
 export default function Monolith() {
@@ -19,7 +19,7 @@ export default function Monolith() {
       </PageHead>
       <Tabs value={String(cur.id)} onChange={(v) => { setSel(v); setDiff(0); }} tabs={data.monolith.map((m) => ({ id: String(m.id), label: m.name }))} />
       <div className="row" style={{ gap: 16, marginBottom: 16 }}>
-        <Img src={enemyImg(cur.icon)} alt="" style={{ width: 200, height: 100, objectFit: 'cover', borderRadius: 12, background: 'var(--panel-2)' }} />
+        <Thumb src={enemyImg(cur.icon)} crop={enemyCrop(cur.icon)} w={200} h={100} radius={12} className="tile" />
         <div>
           <h2>{cur.name}</h2>
           <WeakResist weak={cur.weakTo} />
@@ -41,7 +41,7 @@ export default function Monolith() {
             <tbody>
               {(d.monster || []).map((m: any, i: number) => (
                 <tr key={i}>
-                  <td style={{ width: 52 }}><Img src={enemyImg(m.icon)} alt="" style={{ width: 40, height: 40, borderRadius: 8, objectFit: 'cover' }} /></td>
+                  <td style={{ width: 52 }}><Thumb src={enemyImg(m.icon)} crop={enemyCrop(m.icon)} size={40} radius={8} position="50% 20%" className="tile" /></td>
                   <td>{m.name}</td>
                   <td><span className="tag">{m.type}</span></td>
                   <td><WeakResist weak={m.weakTo} resist={m.resistTo} /></td>

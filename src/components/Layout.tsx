@@ -4,6 +4,7 @@ import { I } from './icons';
 import { SITE } from '../config';
 import { loadData } from '../lib/data';
 import { img } from '../lib/assets';
+import { Thumb } from './ui';
 import type { Disc, Trekker } from '../lib/types';
 
 type NavItem = { to: string; label: string; icon: keyof typeof I; badge?: string; desc?: string };
@@ -180,7 +181,7 @@ export function Layout({ children }: { children: ReactNode }) {
   );
 }
 
-type Hit = { kind: string; label: string; to: string; image?: string; sub?: string };
+type Hit = { kind: string; label: string; to: string; image?: string; sub?: string; crop?: 'face' };
 
 function SearchModal({ onClose }: { onClose: () => void }) {
   const [q, setQ] = useState('');
@@ -198,7 +199,7 @@ function SearchModal({ onClose }: { onClose: () => void }) {
     const pages: Hit[] = NAV.flatMap((g) => g.items.map((it) => ({ kind: 'Page', label: it.label, to: it.to, sub: it.desc })));
     const all: Hit[] = [
       ...pages,
-      ...(data?.trekkers || []).map((t) => ({ kind: 'Trekker', label: t.name, to: `/trekkers/${t.id}`, image: img.head(t.id), sub: `${t.element} · ${t.class}` })),
+      ...(data?.trekkers || []).map((t) => ({ kind: 'Trekker', label: t.name, to: `/trekkers/${t.id}`, image: img.face(t.id), crop: 'face' as const, sub: `${t.element} · ${t.class}` })),
       ...(data?.discs || []).map((d) => ({ kind: 'Disc', label: d.name, to: `/discs/${d.id}`, image: img.disc(d.id), sub: `${d.element} · ${d.star}★` })),
     ];
     if (!s) return pages.slice(0, 12);
@@ -244,7 +245,7 @@ function SearchModal({ onClose }: { onClose: () => void }) {
           {hits.length === 0 && <div className="empty">No matches</div>}
           {hits.map((h, i) => (
             <div key={h.kind + h.to} className={`result ${i === sel ? 'on' : ''}`} onMouseEnter={() => setSel(i)} onClick={() => go(h)}>
-              {h.image ? <img src={h.image} alt="" loading="lazy" /> : <span style={{ width: 36 }} />}
+              {h.image ? <Thumb src={h.image} crop={h.crop} size={36} radius={8} /> : <span style={{ width: 36 }} />}
               <div>
                 <div style={{ fontWeight: 600 }}>{h.label}</div>
                 {h.sub && <div className="tiny faint">{h.sub}</div>}

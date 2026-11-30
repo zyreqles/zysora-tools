@@ -8,6 +8,9 @@ const LOG: { version: string; date: string; items: string[] }[] = [
     version: '1.0.0',
     date: '2026-11-30',
     items: [
+      'Trekker pages: tall full-art gallery with Base, Awakened and Outfit art (click to enlarge). The banner showcase uses the awakened art.',
+      'Images fill their frames edge to edge. Game art ships with transparent padding, which is now cropped away (portraits, full art, monster icons, Monolith covers).',
+      'Small round avatars use a face crop of the trekker portrait, sky background included.',
       'Dashboard: featured banner showcase. Each trekker banner sits next to its disc banner, coloured by the trekker\'s element, with live countdowns.',
       'Community builds now show the 3-trekker core team, with the guide\'s substitutes listed separately as alternates.',
       'First release: dashboard, trekker & disc database, emblems, enemies, Monolith, birthdays.',

@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { useData } from '../lib/data';
-import { ELEMENTS, enemyImg } from '../lib/assets';
+import { ELEMENTS, enemyCrop, enemyImg } from '../lib/assets';
 import { fmtNum } from '../lib/format';
-import { ChipGroup, ElementBadge, Img, Loading, PageHead } from '../components/ui';
+import { ChipGroup, ElementBadge, Loading, PageHead, Thumb } from '../components/ui';
 import { WeakResist } from './Combat';
 
 export default function Enemies() {
@@ -49,7 +49,7 @@ export default function Enemies() {
       <div className="grid three">
         {list.map((e) => (
           <div key={e.name + e.icon} className="panel tight row" style={{ gap: 12, alignItems: 'flex-start' }}>
-            <Img src={enemyImg(e.icon)} alt="" style={{ width: 64, height: 64, borderRadius: 12, objectFit: 'cover', background: 'var(--panel-2)', flex: 'none' }} />
+            <Thumb src={enemyImg(e.icon)} crop={enemyCrop(e.icon)} size={64} radius={12} position="50% 20%" className="tile" />
             <div style={{ minWidth: 0, flex: 1 }}>
               <div style={{ fontWeight: 600 }}>{e.name}</div>
               <div className="tiny faint" style={{ marginBottom: 4 }}>{e.type} · {e.foundIn.join(', ')}</div>

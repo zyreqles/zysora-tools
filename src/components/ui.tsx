@@ -24,22 +24,124 @@ export function Stars({ n }: { n: number }) {
   );
 }
 
-/** Image that hides itself if the remote asset is missing. */
-export function Img({ src, alt, className, style, eager }: { src?: string; alt: string; className?: string; style?: React.CSSProperties; eager?: boolean }) {
+/**
+ * Crop presets. Many game images ship with transparent padding baked in.
+ * Each preset gives the source size and the fully-opaque box inside it; the image is
+ * scaled so that box exactly covers its frame, so no padding ever shows as a gap.
+ * Measured from the asset files (identical across every trekker / monster).
+ */
+export const CROPS = {
+  /** Card portrait with sky (head_XXX01_XL, 304×404): 9/12/24px transparent margins. */
+  portrait: { W: 304, H: 404, box: [9, 12, 295, 380], align: 'top' },
+  /** Face crop of the same portrait, for small and round avatars. */
+  face: { W: 304, H: 404, box: [60, 20, 244, 204], align: 'center' },
+  /** Tall full art (head_XXXvv_SK, 244×468): 1px transparent column on the right. */
+  art: { W: 244, H: 468, box: [0, 0, 243, 468], align: 'top' },
+  /** Monster head icons (256×256): 19px transparent margin. */
+  monster: { W: 256, H: 256, box: [19, 19, 237, 237], align: 'center' },
+  /** Monolith cover art (764×524): 2px transparent margin. */
+  cover: { W: 764, H: 524, box: [2, 2, 762, 522], align: 'center' },
+} as const;
+export type CropKind = keyof typeof CROPS;
+
+/**
+ * Image that hides itself if the remote asset is missing.
+ * With `crop`, it must sit inside a positioned, sized frame and fills it edge to edge.
+ */
+export function Img({
+  src,
+  fallback,
+  alt,
+  className,
+  style,
+  eager,
+  crop,
+}: {
+  src?: string;
+  fallback?: string;
+  alt: string;
+  className?: string;
+  style?: React.CSSProperties;
+  eager?: boolean;
+  crop?: CropKind;
+}) {
   const [bad, setBad] = useState(false);
-  useEffect(() => { setBad(false); }, [src]);
-  if (!src || bad) return <span className={className} style={{ ...style, display: 'inline-block' }} aria-label={alt} />;
-  return (
+  const [useFallback, setUseFallback] = useState(false);
+  useEffect(() => {
+    setBad(false);
+    setUseFallback(false);
+  }, [src]);
+  const current = useFallback ? fallback : src;
+  if (!current || bad) return <span className={className} style={{ ...style, display: 'inline-block' }} aria-label={alt} />;
+  const el = (
     <img
-      src={src}
+      src={current}
       alt={alt}
-      className={className}
-      style={style}
+      className={crop ? 'cimg' : className}
+      style={crop ? undefined : style}
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
       crossOrigin="anonymous"
-      onError={() => setBad(true)}
+      onError={() => (fallback && !useFallback ? setUseFallback(true) : setBad(true))}
     />
+  );
+  if (!crop) return el;
+  const c = CROPS[crop];
+  const [x0, y0, x1, y1] = c.box;
+  const vars = {
+    '--W': c.W,
+    '--H': c.H,
+    '--bw': x1 - x0,
+    '--bh': y1 - y0,
+    '--cx': (x0 + x1) / 2,
+    '--cy': (y0 + y1) / 2,
+    '--y0': y0,
+  } as React.CSSProperties;
+  return (
+    <span className={`crop crop-${c.align} ${className ?? ''}`} style={{ ...vars, ...style }}>
+      {el}
+    </span>
+  );
+}
+
+/** A fixed-size frame with a cropped image filling it edge to edge. */
+export function Thumb({
+  src,
+  fallback,
+  alt = '',
+  crop,
+  size,
+  w,
+  h,
+  radius = 10,
+  className = '',
+  title,
+  fit = 'cover',
+  position,
+}: {
+  src?: string;
+  fallback?: string;
+  alt?: string;
+  crop?: CropKind;
+  size?: number;
+  w?: number | string;
+  h?: number | string;
+  radius?: number | string;
+  className?: string;
+  title?: string;
+  fit?: 'cover' | 'contain';
+  position?: string;
+}) {
+  const width = w ?? size;
+  const height = h ?? size;
+  return (
+    <span className={`thumb ${className}`} title={title} style={{ width, height, borderRadius: radius }}>
+      {crop ? (
+        <Img src={src} fallback={fallback} alt={alt} crop={crop} />
+      ) : (
+        <Img src={src} fallback={fallback} alt={alt} style={{ width: '100%', height: '100%', objectFit: fit, objectPosition: position, display: 'block' }} />
+      )}
+    </span>
   );
 }
 
@@ -47,7 +149,7 @@ export function TrekkerCard({ t, owned, onClick, to }: { t: Trekker; owned?: boo
   const inner = (
     <>
       <div className="art">
-        <Img src={img.head(t.id)} alt={t.name} />
+        <Img src={img.head(t.id)} alt={t.name} crop="portrait" />
         <span className="corner">
           <ElementBadge element={t.element} />
         </span>

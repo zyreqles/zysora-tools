@@ -51,7 +51,7 @@ export default function Builds() {
               <div className="row" style={{ gap: 6 }}>
                 {core.map((m, i) => (
                   <span key={m} className="portrait" style={{ width: 46, height: 46, borderRadius: 10, opacity: dim(m), outline: i === 0 ? '2px solid var(--accent)' : undefined }} title={`${tById.get(m)?.name}${i === 0 ? ' (main)' : ''}`}>
-                    <Img src={img.head(m)} alt={tById.get(m)?.name || ''} />
+                    <Img src={img.face(m)} alt={tById.get(m)?.name || ''} crop="face" />
                   </span>
                 ))}
               </div>
@@ -60,7 +60,7 @@ export default function Builds() {
                   <span className="tiny faint">Alternates:</span>
                   {alts.map((m) => (
                     <span key={m} className="portrait" style={{ width: 26, height: 26, borderRadius: 7, opacity: dim(m) * 0.85 }} title={`${tById.get(m)?.name} (alternate)`}>
-                      <Img src={img.head(m)} alt={tById.get(m)?.name || ''} />
+                      <Img src={img.face(m)} alt={tById.get(m)?.name || ''} crop="face" />
                     </span>
                   ))}
                 </div>

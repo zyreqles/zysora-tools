@@ -7,7 +7,7 @@ import { img } from '../lib/assets';
 import { useCollection } from '../lib/collection';
 import { harmonyStatus, noteDemand, notesOf, suggestTeam, type Ranked, type Reason, type Swap } from '../lib/recommend';
 import { DiscPicker, TrekkerPicker } from '../components/Picker';
-import { ElementBadge, Img, Loading, PageHead, Stars, toast } from '../components/ui';
+import { ElementBadge, Img, Loading, PageHead, Stars, Thumb, toast } from '../components/ui';
 import { I } from '../components/icons';
 import { NoteChip } from './DiscDetail';
 import { SITE } from '../config';
@@ -280,7 +280,7 @@ export default function TeamBuilder() {
               <div className="stack" style={{ gap: 6 }}>
                 {saved.map((s) => (
                   <div key={s.name} className="row" style={{ gap: 8 }}>
-                    {s.main && <span className="portrait" style={{ width: 30, height: 30, borderRadius: 8 }}><Img src={img.head(s.main)} alt="" /></span>}
+                    {s.main && <span className="portrait" style={{ width: 30, height: 30, borderRadius: 8 }}><Img src={img.face(s.main)} alt="" crop="face" /></span>}
                     <button className="btn ghost sm" style={{ flex: 1, justifyContent: 'flex-start' }} onClick={() => setP({ ...blank(), ...s })}>{s.name}</button>
                     <button className="btn ghost sm" onClick={() => removeSaved(s.name)} aria-label={`Delete ${s.name}`}><I.x width={14} /></button>
                   </div>
@@ -334,7 +334,8 @@ export default function TeamBuilder() {
                   more={suggestion.supportRanking}
                   ownedOnly={ownedOnly}
                   used={usedT}
-                  image={(t: Trekker) => img.head(t.id)}
+                  image={(t: Trekker) => img.face(t.id)}
+                  crop="face"
                   sub={(t: Trekker) => <><ElementBadge element={t.element} size={14} /> {t.class}</>}
                   onAdd={(id) => addRec('support', id)}
                 />
@@ -388,7 +389,7 @@ function TrekkerSlot({ t, role, onClick, onClear, owned }: { t?: Trekker; role: 
       <span className="role">{role}</span>
       {t ? (
         <>
-          <Img src={img.head(t.id)} alt={t.name} />
+          <Img src={img.head(t.id)} alt={t.name} crop="portrait" />
           <button className="btn sm x" onClick={(e) => { e.stopPropagation(); onClear(); }} aria-label="Remove"><I.x width={12} /></button>
           <div className="label row" style={{ justifyContent: 'center', gap: 6 }}>
             <ElementBadge element={t.element} size={16} /> {t.name}
@@ -435,6 +436,7 @@ function RecSection<T extends { id: number; name: string }>({
   ownedOnly,
   used,
   image,
+  crop,
   sub,
   onAdd,
 }: {
@@ -445,6 +447,7 @@ function RecSection<T extends { id: number; name: string }>({
   ownedOnly: boolean;
   used: number[];
   image: (t: T) => string;
+  crop?: 'face';
   sub: (t: T) => React.ReactNode;
   onAdd: (id: number) => void;
 }) {
@@ -454,7 +457,7 @@ function RecSection<T extends { id: number; name: string }>({
 
   const Row = ({ r, swapFor }: { r: Ranked<T>; swapFor?: Ranked<T> }) => (
     <div className={`rec-row ${!r.owned && ownedOnly ? 'missing' : ''}`}>
-      <Img src={image(r.item)} alt={r.item.name} />
+      <Thumb src={image(r.item)} alt={r.item.name} crop={crop} size={52} />
       <div style={{ minWidth: 0 }}>
         <div className="row" style={{ gap: 6 }}>
           <strong>{r.item.name}</strong>
@@ -482,7 +485,7 @@ function RecSection<T extends { id: number; name: string }>({
             <Row key={i} r={s.pick} />
           ) : (
             <div key={i} className="rec-row missing">
-              <Img src={image(s.ideal.item)} alt={s.ideal.item.name} />
+              <Thumb src={image(s.ideal.item)} alt={s.ideal.item.name} crop={crop} size={52} />
               <div>
                 <strong>{s.ideal.item.name}</strong> <span className="tag">Not owned</span>
                 <div className="swap-arrow">You don't own anything close enough to swap in</div>

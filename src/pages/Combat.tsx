@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useData } from '../lib/data';
-import { enemyImg, img } from '../lib/assets';
+import { enemyCrop, enemyImg, img } from '../lib/assets';
 import { fmtNum, RichText } from '../lib/format';
-import { ElementBadge, Img, Loading, PageHead, Tabs } from '../components/ui';
+import { ElementBadge, Img, Loading, PageHead, Tabs, Thumb } from '../components/ui';
 import type { Mechanic } from '../lib/types';
 
 const arr = (v: unknown): string[] => (Array.isArray(v) ? v : v ? [String(v)] : []).filter((x) => x && x !== 'None');
@@ -69,7 +69,7 @@ export function Raids() {
       <div className="grid two">
         <section className="panel">
           <div className="row" style={{ gap: 16, marginBottom: 12 }}>
-            <Img src={enemyImg(cur.icon)} alt="" style={{ width: 96, height: 96, borderRadius: 14, objectFit: 'cover', background: 'var(--panel-2)' }} />
+            <Thumb src={enemyImg(cur.icon)} crop={enemyCrop(cur.icon)} size={96} radius={14} className="tile" />
             <div>
               <h2>{cur.name}</h2>
               <WeakResist weak={cur.weakTo} resist={cur.resistTo} />
@@ -139,7 +139,7 @@ export function Blitz() {
         {bosses.map((b) => (
           <section key={b.id} className="panel">
             <div className="row" style={{ gap: 16, marginBottom: 12 }}>
-              <Img src={enemyImg(b.icon)} alt="" style={{ width: 120, height: 96, borderRadius: 14, objectFit: 'cover', objectPosition: 'top', background: 'var(--panel-2)' }} />
+              <Thumb src={enemyImg(b.icon)} crop={enemyCrop(b.icon)} w={120} h={96} radius={14} position="50% 20%" className="tile" />
               <div>
                 <h2>{b.name}</h2>
                 <WeakResist weak={b.weakTo} resist={b.resistTo} />
@@ -180,7 +180,7 @@ export function WorldBoss() {
         {data.worldboss.map((w) => (
           <section key={w.id} className="panel">
             <div className="row" style={{ gap: 16, marginBottom: 12 }}>
-              <Img src={enemyImg(w.icon)} alt="" style={{ width: 120, height: 96, borderRadius: 14, objectFit: 'cover', objectPosition: 'top', background: 'var(--panel-2)' }} />
+              <Thumb src={enemyImg(w.icon)} crop={enemyCrop(w.icon)} w={120} h={96} radius={14} position="50% 20%" className="tile" />
               <div>
                 <h2>{w.name}</h2>
                 <WeakResist weak={w.weakTo} resist={w.resistTo} />

@@ -80,7 +80,7 @@ export default function Home() {
         </div>
         <Link to={`/trekkers/${totd.id}`} className="panel row" style={{ gap: 14 }}>
           <span className="portrait" style={{ width: 64, height: 64 }}>
-            <Img src={img.head(totd.id)} alt={totd.name} />
+            <Img src={img.face(totd.id)} alt={totd.name} crop="face" />
           </span>
           <div>
             <div className="eyebrow">Trekker of the day</div>
@@ -131,7 +131,7 @@ export default function Home() {
             {derived.birthdays.map(({ tr, days }) => (
               <Link key={tr.id} to={`/trekkers/${tr.id}`} className="row" style={{ gap: 10, flexWrap: 'nowrap', minWidth: 0 }}>
                 <span className="portrait" style={{ width: 44, height: 44, borderRadius: '50%' }}>
-                  <Img src={img.head(tr.id)} alt={tr.name} />
+                  <Img src={img.face(tr.id)} alt={tr.name} crop="face" />
                 </span>
                 <div style={{ minWidth: 0 }}>
                   <div style={{ fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{tr.name}</div>
@@ -181,9 +181,9 @@ export function EventRow({ e, now }: { e: GameEvent & { status?: string }; now: 
   return (
     <div className="row" style={{ gap: 12, alignItems: 'stretch' }}>
       {e.banner ? (
-        <Img src={img.eventBanner(e.banner)} alt="" style={{ width: 120, height: 52, objectFit: 'cover', borderRadius: 8, background: 'var(--panel-2)', flex: 'none' }} />
+        <Img src={img.eventBanner(e.banner)} alt="" style={{ width: 120, height: 54, objectFit: 'contain', flex: 'none' }} />
       ) : (
-        <span style={{ width: 120, height: 52, borderRadius: 8, background: 'var(--panel-2)', flex: 'none' }} />
+        <span style={{ width: 120, height: 54, flex: 'none' }} />
       )}
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{e.name}</div>
@@ -206,7 +206,7 @@ export function BannerRow({ b, now, upcoming }: { b: Banner; now: number; upcomi
   const start = new Date(b.startTime).getTime();
   return (
     <div className="row" style={{ gap: 12 }}>
-      <Img src={img.gacha(b.icon)} alt={b.name} style={{ width: 150, height: 75, objectFit: 'cover', borderRadius: 8, background: 'var(--panel-2)', flex: 'none' }} />
+      <Img src={img.gacha(b.icon)} alt={b.name} style={{ width: 150, height: 75, objectFit: 'contain', flex: 'none' }} />
       <div style={{ minWidth: 0 }}>
         <div style={{ fontWeight: 600 }}>{b.name}</div>
         <div className="tiny faint">

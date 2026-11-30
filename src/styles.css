@@ -430,7 +430,9 @@ table.data tr:hover td { background: color-mix(in srgb, var(--panel-2) 60%, tran
   display: block; width: 172px; flex: 1 1 0; min-height: 200px; overflow: hidden;
   border: 2px solid var(--sc-ink); background: #fff; box-shadow: 0 0 0 3px #fff inset;
 }
-.sc-art img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform 0.4s; }
+.sc-art img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s; }
+.sc-art.full img { object-position: 50% 0%; }
+.sc-art.cover img { object-position: center; }
 .sc-art:hover img { transform: scale(1.04); }
 .sc-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(180px, 1fr); overflow-x: auto; background: #15130f; border-top: 2px solid var(--sc-ink); }
 .sc-tabs button {
@@ -459,3 +461,39 @@ table.data tr:hover td { background: color-mix(in srgb, var(--panel-2) 60%, tran
   .sc-tabs { grid-auto-columns: minmax(160px, 1fr); }
   .sc-title { margin-top: 18px; }
 }
+
+/* --------------------------------------------------------- art gallery */
+.art-gallery { display: flex; flex-direction: column; gap: 8px; width: 190px; flex: none; }
+.art-frame {
+  display: block; width: 100%; aspect-ratio: 218 / 360; padding: 0; overflow: hidden; cursor: zoom-in;
+  border-radius: 18px; border: 0; background: var(--panel-2);
+  box-shadow: 0 0 0 2px var(--c, var(--accent)), var(--shadow);
+}
+.art-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; display: block; transition: transform 0.35s; }
+.art-frame:hover img { transform: scale(1.03); }
+.art-tabs { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+.art-tabs button { font-size: 0.72rem; padding: 3px 9px; border-radius: 99px; border: 1px solid var(--line-2); background: transparent; color: var(--muted); cursor: pointer; }
+.art-tabs button.on { border-color: var(--accent); color: var(--text); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.art-zoom { position: relative; max-height: 90vh; }
+.art-zoom img { max-height: 90vh; max-width: 92vw; border-radius: 16px; display: block; box-shadow: var(--shadow); }
+.art-close { position: absolute; top: 10px; right: 10px; }
+@media (max-width: 700px) { .art-gallery { width: 130px; } }
+
+/* ------------------------------------------------------------------ crops
+ * <Img crop="..."> : scale the image so its opaque box covers the frame exactly.
+ * Uses container query units so it works for any frame size or aspect ratio.
+ */
+.crop { position: absolute; inset: 0; overflow: hidden; display: block; container-type: size; border-radius: inherit; }
+.crop > img.cimg {
+  --s: max(100cqw / var(--bw), 100cqh / var(--bh));
+  position: absolute; max-width: none; max-height: none; object-fit: fill;
+  width: calc(var(--s) * var(--W)); height: calc(var(--s) * var(--H));
+  left: calc(50cqw - var(--cx) * var(--s)); right: auto; bottom: auto;
+  display: block; border-radius: 0; background: none;
+}
+.crop-top > img.cimg { top: calc(-1 * var(--y0) * var(--s)); }
+.crop-center > img.cimg { top: calc(50cqh - var(--cy) * var(--s)); }
+/* frames that host crops must be positioned */
+.sc-art, .sc-coin, .art-frame, .result .thumb, .rec-row .thumb { position: relative; }
+.thumb { position: relative; display: inline-block; overflow: hidden; flex: none; vertical-align: middle; }
+.thumb.tile { background: var(--panel-2); }

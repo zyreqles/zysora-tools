@@ -20,7 +20,7 @@ export default function Birthdays() {
       <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill,minmax(220px,1fr))', marginBottom: 24 }}>
         {next.map(({ t, days }) => (
           <Link key={t.id} to={`/trekkers/${t.id}`} className="panel row" style={{ gap: 12 }}>
-            <span className="portrait" style={{ width: 56, height: 56, borderRadius: '50%' }}><Img src={img.head(t.id)} alt={t.name} /></span>
+            <span className="portrait" style={{ width: 56, height: 56, borderRadius: '50%' }}><Img src={img.face(t.id)} alt={t.name} crop="face" /></span>
             <div>
               <strong>{t.name}</strong>
               <div className="small muted">{t.birthday}</div>
@@ -38,7 +38,7 @@ export default function Birthdays() {
               {list.map(({ t, b }) => (
                 <Link key={t.id} to={`/trekkers/${t.id}`} className="row" style={{ gap: 10 }}>
                   <span className="faint small" style={{ width: 22, textAlign: 'right' }}>{b!.day}</span>
-                  <span className="portrait" style={{ width: 30, height: 30, borderRadius: '50%' }}><Img src={img.head(t.id)} alt="" /></span>
+                  <span className="portrait" style={{ width: 30, height: 30, borderRadius: '50%' }}><Img src={img.face(t.id)} alt="" crop="face" /></span>
                   <span>{t.name}</span>
                   <ElementBadge element={t.element} size={16} />
                 </Link>

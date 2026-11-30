@@ -50,7 +50,7 @@ export default function Affinity() {
       <div className="grid two">
         <section className="panel">
           <div className="row" style={{ gap: 14, marginBottom: 14 }}>
-            <span className="portrait" style={{ width: 64, height: 64 }}><Img src={img.head(t.id)} alt={t.name} /></span>
+            <span className="portrait" style={{ width: 64, height: 64 }}><Img src={img.face(t.id)} alt={t.name} crop="face" /></span>
             <label className="stack" style={{ gap: 4, flex: 1 }}>
               <span className="tiny faint">Trekker</span>
               <select className="input" value={t.id} onChange={(e) => setTid(e.target.value)}>
