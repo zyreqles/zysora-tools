@@ -1,0 +1,28 @@
+{
+  "name": "stella-compass",
+  "version": "1.0.0",
+  "description": "Fan-made Stella Sora toolkit: database, team builder, collection tracker and recommender.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "sync": "node scripts/sync-data.mjs"
+  },
+  "license": "AGPL-3.0-or-later",
+  "dependencies": {
+    "html-to-image": "^1.11.13",
+    "lz-string": "^1.5.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.6"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^4.7.0",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21"
+  },
+  "private": true,
+  "type": "module"
+}
